@@ -1,22 +1,35 @@
-import { consultationRepository } from "./consultation.repository";
-import { ChatRoom, Message, SESSION_TITLE_MAX_LENGTH } from "./consultation.type";
-import { getGenAI } from "@/app/lib/gemini";
-import { LUMI_SYSTEM_PROMPT, buildPrompt } from "./consultation.prompt";
+import { consultationRepository } from './consultation.repository';
+import {
+  ChatRoom,
+  GUEST_LIMIT_ERROR,
+  GUEST_MESSAGE_LIMIT,
+  Message,
+  SESSION_TITLE_MAX_LENGTH,
+} from './consultation.type';
+import { getGenAI } from '@/app/lib/gemini';
+import { getAuthUser, isGuestUser } from '@/app/lib/auth';
+import { LUMI_SYSTEM_PROMPT, buildPrompt } from './consultation.prompt';
 
 async function sendMessageToLumi(sessionId: string, userContent: string): Promise<Message> {
+  // ゲストは送信回数に上限を設ける（Gemini を呼ぶ前に確認する）
+  if (isGuestUser(await getAuthUser())) {
+    const sentCount = await consultationRepository.countUserMessages();
+    if (sentCount >= GUEST_MESSAGE_LIMIT) throw new Error(GUEST_LIMIT_ERROR);
+  }
+
   const prevMessages = await consultationRepository.getMessageBySession(sessionId);
   const prompt = buildPrompt(prevMessages, userContent);
 
   const result = await getGenAI().models.generateContent({
-    model: "gemini-2.5-flash",
+    model: 'gemini-2.5-flash',
     contents: prompt,
     config: { systemInstruction: LUMI_SYSTEM_PROMPT },
   });
 
-  const lumiContent = result.text ?? "申し訳ありません、応答を生成できませんでした。";
+  const lumiContent = result.text ?? '申し訳ありません、応答を生成できませんでした。';
 
-  await consultationRepository.createMessage(sessionId, "user", userContent);
-  const lumiMessage = await consultationRepository.createMessage(sessionId, "lumi", lumiContent);
+  await consultationRepository.createMessage(sessionId, 'user', userContent);
+  const lumiMessage = await consultationRepository.createMessage(sessionId, 'lumi', lumiContent);
 
   return lumiMessage;
 }
@@ -26,11 +39,11 @@ const STALE_EMPTY_SESSION_MINUTES = 10;
 
 // 初期タイトル「相談_YYYY/MM/DD」（サーバーがUTCで動いても日本時間の日付にする）
 function buildDefaultTitle(date: Date = new Date()): string {
-  const dateStr = new Intl.DateTimeFormat("ja-JP", {
-    timeZone: "Asia/Tokyo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
+  const dateStr = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
   }).format(date);
   return `相談_${dateStr}`;
 }
@@ -79,7 +92,7 @@ export const consultationService = {
 
   updateSessionTitle: async (sessionId: string, title: string): Promise<void> => {
     const trimmed = title.trim();
-    if (!trimmed) throw new Error("タイトルを入力してください");
+    if (!trimmed) throw new Error('タイトルを入力してください');
     if (trimmed.length > SESSION_TITLE_MAX_LENGTH) {
       throw new Error(`タイトルは${SESSION_TITLE_MAX_LENGTH}文字以内で入力してください`);
     }

@@ -1,8 +1,9 @@
-"use server";
+'use server';
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { createClient } from "@/app/lib/supabase/server";
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { createClient } from '@/app/lib/supabase/server';
+import { guestService } from '@/app/features/guest/guest.service';
 
 export async function login(email: string, password: string): Promise<{ error: string } | never> {
   const supabase = await createClient();
@@ -16,8 +17,8 @@ export async function login(email: string, password: string): Promise<{ error: s
     return { error: error.message };
   }
 
-  revalidatePath("/", "layout");
-  redirect("/dashboard");
+  revalidatePath('/', 'layout');
+  redirect('/dashboard');
 }
 
 export async function signup(
@@ -36,22 +37,46 @@ export async function signup(
   if (error) {
     return { error: error.message };
   }
-  revalidatePath("/", "layout");
-  redirect("/question");
+  revalidatePath('/', 'layout');
+  redirect('/question');
+}
+
+// ゲスト体験: 匿名サインイン → サンプルデータ投入 → ダッシュボードへ
+export async function signInAsGuest(): Promise<{ error: string } | never> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.auth.signInAnonymously({
+    options: { data: { user_name: 'ゲスト', onboarding_completed: true } },
+  });
+
+  if (error || !data.user) {
+    return { error: error?.message ?? 'ゲストログインに失敗しました' };
+  }
+
+  // サンプルデータが入らなくても体験自体は続けられるようにする
+  try {
+    await guestService.seed(supabase, data.user);
+  } catch (seedError) {
+    console.error('guest seed failed:', seedError);
+  }
+
+  // redirect() は例外で遷移するため try の外で呼ぶ
+  revalidatePath('/', 'layout');
+  redirect('/dashboard');
 }
 
 export async function completeOnboarding() {
   const supabase = await createClient();
   await supabase.auth.updateUser({ data: { onboarding_completed: true } });
-  revalidatePath("/", "layout");
-  redirect("/dashboard");
+  revalidatePath('/', 'layout');
+  redirect('/dashboard');
 }
 
 export async function signout() {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  revalidatePath("/", "layout");
-  redirect("/login");
+  revalidatePath('/', 'layout');
+  redirect('/login');
 }
 
 export async function sendResetPasswordEmail(email: string): Promise<{ error?: string }> {
@@ -67,9 +92,14 @@ export async function sendResetPasswordEmail(email: string): Promise<{ error?: s
 export async function updatePassword(newPassword: string): Promise<{ error: string } | never> {
   const supabase = await createClient();
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) {
-    return { error: "セッションの有効期限が切れています。もう一度パスワードリセットをリクエストしてください" };
+    return {
+      error:
+        'セッションの有効期限が切れています。もう一度パスワードリセットをリクエストしてください',
+    };
   }
 
   const { error } = await supabase.auth.updateUser({ password: newPassword });
@@ -77,6 +107,6 @@ export async function updatePassword(newPassword: string): Promise<{ error: stri
     return { error: error.message };
   }
 
-  revalidatePath("/", "layout");
-  redirect("/dashboard");
+  revalidatePath('/', 'layout');
+  redirect('/dashboard');
 }

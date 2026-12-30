@@ -1,24 +1,20 @@
-"use client";
+'use client';
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useState, useId } from "react";
-import { login } from "@/app/auth/actions";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  AnimatePresence,
-  type Variants,
-} from "motion/react";
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useState, useId } from 'react';
+import { login } from '@/app/auth/actions';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import Image from 'next/image';
+import { GuestLoginButton } from './GuestLoginButton';
+import { motion, useReducedMotion, AnimatePresence, type Variants } from 'motion/react';
 import {
   validateLogin,
   hasErrors,
   translateAuthError,
   type LoginErrors,
-} from "@/app/lib/authValidation";
+} from '@/app/lib/authValidation';
 
 type InputData = { email: string; password: string };
 type FormErrors = LoginErrors;
@@ -86,19 +82,13 @@ function FocusInput({
   return (
     <div className="relative">
       <motion.div
-        className="absolute inset-0 rounded-xl pointer-events-none z-10"
-        animate={
-          reduced
-            ? {}
-            : focused
-              ? { opacity: 1, scale: 1 }
-              : { opacity: 0, scale: 0.98 }
-        }
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        className="pointer-events-none absolute inset-0 z-10 rounded-xl"
+        animate={reduced ? {} : focused ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
         style={{
           boxShadow: hasError
-            ? "0 0 0 2px color-mix(in srgb, #ef4444 45%, transparent)"
-            : "0 0 0 2px color-mix(in srgb, var(--lumi-primary) 45%, transparent), 0 0 20px color-mix(in srgb, var(--lumi-primary) 18%, transparent)",
+            ? '0 0 0 2px color-mix(in srgb, #ef4444 45%, transparent)'
+            : '0 0 0 2px color-mix(in srgb, var(--lumi-primary) 45%, transparent), 0 0 20px color-mix(in srgb, var(--lumi-primary) 18%, transparent)',
           borderRadius: 12,
         }}
       />
@@ -113,18 +103,18 @@ function FocusInput({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={hasError}
         className={[
-          "h-auto bg-lumi-surface/50 rounded-xl px-4 py-2.5 text-lumi-fg placeholder:text-lumi-muted/25 focus-visible:ring-0 transition-colors duration-200 relative z-10",
+          'relative z-10 h-auto rounded-xl bg-lumi-surface/50 px-4 py-2.5 text-lumi-fg transition-colors duration-200 placeholder:text-lumi-muted/25 focus-visible:ring-0',
           hasError
-            ? "border-red-500/50 focus-visible:border-red-500/70"
-            : "border-lumi-border/35 focus-visible:border-lumi-primary/55",
-        ].join(" ")}
+            ? 'border-red-500/50 focus-visible:border-red-500/70'
+            : 'border-lumi-border/35 focus-visible:border-lumi-primary/55',
+        ].join(' ')}
       />
     </div>
   );
 }
 
 function LoginForm({ reduced }: { reduced: boolean }) {
-  const [input, setInput] = useState<InputData>({ email: "", password: "" });
+  const [input, setInput] = useState<InputData>({ email: '', password: '' });
   const [errors, setErrors] = useState<FormErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -156,9 +146,8 @@ function LoginForm({ reduced }: { reduced: boolean }) {
   };
 
   const labelClass =
-    "text-[0.7rem] font-semibold text-lumi-muted/50 uppercase tracking-[0.1em] mb-1.5 block";
-  const errorClass =
-    "mt-1.5 text-[0.72rem] text-red-400/90 flex items-center gap-1";
+    'text-[0.7rem] font-semibold text-lumi-muted/50 uppercase tracking-[0.1em] mb-1.5 block';
+  const errorClass = 'mt-1.5 text-[0.72rem] text-red-400/90 flex items-center gap-1';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -171,7 +160,7 @@ function LoginForm({ reduced }: { reduced: boolean }) {
           type="email"
           value={input.email}
           placeholder="you@example.com"
-          onChange={(v) => handleChange("email", v)}
+          onChange={(v) => handleChange('email', v)}
           reduced={reduced}
           hasError={!!errors.email}
         />
@@ -200,7 +189,7 @@ function LoginForm({ reduced }: { reduced: boolean }) {
           type="password"
           value={input.password}
           placeholder="パスワードを入力"
-          onChange={(v) => handleChange("password", v)}
+          onChange={(v) => handleChange('password', v)}
           reduced={reduced}
           hasError={!!errors.password}
         />
@@ -225,15 +214,15 @@ function LoginForm({ reduced }: { reduced: boolean }) {
         {serverError && (
           <motion.div
             role="alert"
-            className="flex items-start gap-2.5 px-4 py-3 rounded-xl text-[0.8rem]"
+            className="flex items-start gap-2.5 rounded-xl px-4 py-3 text-[0.8rem]"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
             style={{
-              background: "color-mix(in srgb, #ef4444 10%, transparent)",
-              border: "1px solid color-mix(in srgb, #ef4444 28%, transparent)",
-              color: "color-mix(in srgb, #ef4444 88%, white)",
+              background: 'color-mix(in srgb, #ef4444 10%, transparent)',
+              border: '1px solid color-mix(in srgb, #ef4444 28%, transparent)',
+              color: 'color-mix(in srgb, #ef4444 88%, white)',
             }}
           >
             <span className="mt-px select-none" aria-hidden="true">
@@ -244,16 +233,16 @@ function LoginForm({ reduced }: { reduced: boolean }) {
         )}
       </AnimatePresence>
 
-      <div className="relative overflow-hidden rounded-xl mt-2">
+      <div className="relative mt-2 overflow-hidden rounded-xl">
         <Button
           type="submit"
           disabled={loading}
-          className="w-full h-auto py-3 rounded-xl text-sm font-semibold text-lumi-base active:scale-[0.98] transition-all duration-200 relative z-10 border-0"
+          className="relative z-10 h-auto w-full rounded-xl border-0 py-3 text-sm font-semibold text-lumi-base transition-all duration-200 active:scale-[0.98]"
           style={{
             background:
-              "linear-gradient(135deg, var(--lumi-primary) 0%, var(--lumi-secondary) 55%, var(--lumi-primary-hover) 100%)",
+              'linear-gradient(135deg, var(--lumi-primary) 0%, var(--lumi-secondary) 55%, var(--lumi-primary-hover) 100%)',
             boxShadow:
-              "0 4px 20px color-mix(in srgb, var(--lumi-primary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.15) inset",
+              '0 4px 20px color-mix(in srgb, var(--lumi-primary) 35%, transparent), 0 1px 0 rgba(255,255,255,0.15) inset',
           }}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -265,7 +254,7 @@ function LoginForm({ reduced }: { reduced: boolean }) {
                 exit={reduced ? {} : { opacity: 0 }}
                 className="flex items-center gap-2"
               >
-                <span className="w-3.5 h-3.5 border-2 border-lumi-base/60 border-t-lumi-base rounded-full animate-spin" />
+                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-lumi-base/60 border-t-lumi-base" />
                 ログイン中...
               </motion.span>
             ) : (
@@ -282,17 +271,17 @@ function LoginForm({ reduced }: { reduced: boolean }) {
         </Button>
         {!reduced && (
           <motion.div
-            className="absolute inset-0 pointer-events-none"
-            animate={{ x: ["-100%", "200%"] }}
+            className="pointer-events-none absolute inset-0"
+            animate={{ x: ['-100%', '200%'] }}
             transition={{
               duration: 2.8,
               repeat: Infinity,
               repeatDelay: 4,
-              ease: "easeInOut",
+              ease: 'easeInOut',
             }}
             style={{
               background:
-                "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%)",
+                'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%)',
               skewX: -15,
             }}
           />
@@ -328,7 +317,7 @@ export default function LoginContent() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: "easeOut" as const },
+      transition: { duration: 0.5, ease: 'easeOut' as const },
     },
   };
   const rightContainer: Variants = {
@@ -342,7 +331,7 @@ export default function LoginContent() {
     visible: {
       opacity: 1,
       x: 0,
-      transition: { duration: 0.4, ease: "easeOut" as const },
+      transition: { duration: 0.4, ease: 'easeOut' as const },
     },
   };
 
@@ -375,87 +364,81 @@ export default function LoginContent() {
                 }
             `}</style>
 
-      <div className="min-h-screen overflow-y-auto flex items-center justify-center p-4 sm:p-8">
+      <div className="flex min-h-screen items-center justify-center overflow-y-auto p-4 sm:p-8">
         {/* Dark base */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 160% 110% at 60% 115%, #07080f 0%, color-mix(in srgb, var(--lumi-base) 80%, #000) 50%, color-mix(in srgb, var(--lumi-base) 90%, #000) 100%)",
+              'radial-gradient(ellipse 160% 110% at 60% 115%, #07080f 0%, color-mix(in srgb, var(--lumi-base) 80%, #000) 50%, color-mix(in srgb, var(--lumi-base) 90%, #000) 100%)',
           }}
         />
 
         {/* Blue nebula — top-left */}
         <div
-          className="absolute rounded-full pointer-events-none"
+          className="pointer-events-none absolute rounded-full"
           style={{
             width: 700,
             height: 700,
             top: -250,
             left: -190,
             background:
-              "radial-gradient(circle, color-mix(in srgb, var(--lumi-primary) 60%, transparent) 0%, color-mix(in srgb, var(--lumi-primary) 20%, transparent) 42%, transparent 70%)",
-            filter: "blur(72px)",
+              'radial-gradient(circle, color-mix(in srgb, var(--lumi-primary) 60%, transparent) 0%, color-mix(in srgb, var(--lumi-primary) 20%, transparent) 42%, transparent 70%)',
+            filter: 'blur(72px)',
             opacity: 0.55,
-            animation: reduced
-              ? "none"
-              : "lumi-drift-a 22s ease-in-out infinite alternate",
+            animation: reduced ? 'none' : 'lumi-drift-a 22s ease-in-out infinite alternate',
           }}
         />
 
         {/* Purple nebula — bottom-right */}
         <div
-          className="absolute rounded-full pointer-events-none"
+          className="pointer-events-none absolute rounded-full"
           style={{
             width: 580,
             height: 580,
             bottom: -190,
             right: -150,
             background:
-              "radial-gradient(circle, color-mix(in srgb, var(--lumi-secondary) 55%, transparent) 0%, color-mix(in srgb, var(--lumi-secondary) 15%, transparent) 44%, transparent 70%)",
-            filter: "blur(82px)",
+              'radial-gradient(circle, color-mix(in srgb, var(--lumi-secondary) 55%, transparent) 0%, color-mix(in srgb, var(--lumi-secondary) 15%, transparent) 44%, transparent 70%)',
+            filter: 'blur(82px)',
             opacity: 0.52,
-            animation: reduced
-              ? "none"
-              : "lumi-drift-b 26s ease-in-out infinite alternate",
+            animation: reduced ? 'none' : 'lumi-drift-b 26s ease-in-out infinite alternate',
           }}
         />
 
         {/* Cyan accent — center-right */}
         <div
-          className="absolute rounded-full pointer-events-none"
+          className="pointer-events-none absolute rounded-full"
           style={{
             width: 400,
             height: 290,
-            top: "38%",
-            right: "12%",
+            top: '38%',
+            right: '12%',
             background:
-              "radial-gradient(circle, color-mix(in srgb, var(--lumi-primary-hover) 32%, transparent) 0%, transparent 70%)",
-            filter: "blur(90px)",
+              'radial-gradient(circle, color-mix(in srgb, var(--lumi-primary-hover) 32%, transparent) 0%, transparent 70%)',
+            filter: 'blur(90px)',
             opacity: 0.28,
-            animation: reduced
-              ? "none"
-              : "lumi-drift-c 32s ease-in-out infinite alternate",
+            animation: reduced ? 'none' : 'lumi-drift-c 32s ease-in-out infinite alternate',
           }}
         />
 
         {/* Grain noise */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/></filter><rect width='256' height='256' filter='url(%23n)' opacity='0.07'/></svg>\")",
-            backgroundSize: "256px 256px",
+            backgroundSize: '256px 256px',
             opacity: 0.45,
           }}
         />
 
         {/* Vignette */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, color-mix(in srgb, var(--lumi-base) 85%, #000) 100%)",
+              'radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, color-mix(in srgb, var(--lumi-base) 85%, #000) 100%)',
           }}
         />
 
@@ -464,16 +447,15 @@ export default function LoginContent() {
           variants={cardVariants}
           initial="hidden"
           animate="visible"
-          className="relative z-10 flex flex-col md:flex-row w-full max-w-[860px] rounded-2xl overflow-hidden"
+          className="relative z-10 flex w-full max-w-[860px] flex-col overflow-hidden rounded-2xl md:flex-row"
           style={{
-            border:
-              "1px solid color-mix(in srgb, var(--lumi-primary) 18%, transparent)",
+            border: '1px solid color-mix(in srgb, var(--lumi-primary) 18%, transparent)',
             boxShadow: [
-              "0 0 0 1px color-mix(in srgb, var(--lumi-primary) 5%, transparent)",
-              "0 48px 96px rgba(0,0,0,0.65)",
-              "0 0 120px color-mix(in srgb, var(--lumi-primary) 8%, transparent)",
-              "0 0 60px color-mix(in srgb, var(--lumi-secondary) 5%, transparent)",
-            ].join(", "),
+              '0 0 0 1px color-mix(in srgb, var(--lumi-primary) 5%, transparent)',
+              '0 48px 96px rgba(0,0,0,0.65)',
+              '0 0 120px color-mix(in srgb, var(--lumi-primary) 8%, transparent)',
+              '0 0 60px color-mix(in srgb, var(--lumi-secondary) 5%, transparent)',
+            ].join(', '),
           }}
         >
           {/* ═══ Left column: brand ═══ */}
@@ -481,36 +463,33 @@ export default function LoginContent() {
             variants={leftContainer}
             initial="hidden"
             animate="visible"
-            className="flex-1 flex flex-col items-center justify-center px-8 py-12 md:py-10 relative overflow-hidden backdrop-blur-2xl"
+            className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-8 py-12 backdrop-blur-2xl md:py-10"
             style={{
               background:
-                "linear-gradient(170deg, color-mix(in srgb, var(--lumi-base) 78%, transparent) 0%, color-mix(in srgb, var(--lumi-base) 72%, transparent) 100%)",
-              borderBottom:
-                "1px solid color-mix(in srgb, var(--lumi-primary) 10%, transparent)",
+                'linear-gradient(170deg, color-mix(in srgb, var(--lumi-base) 78%, transparent) 0%, color-mix(in srgb, var(--lumi-base) 72%, transparent) 100%)',
+              borderBottom: '1px solid color-mix(in srgb, var(--lumi-primary) 10%, transparent)',
             }}
           >
             {/* Inner glows */}
             <div
-              className="absolute inset-0 pointer-events-none"
+              className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse 220px 180px at 50% 34%, color-mix(in srgb, var(--lumi-primary) 8%, transparent) 0%, transparent 100%)",
+                  'radial-gradient(ellipse 220px 180px at 50% 34%, color-mix(in srgb, var(--lumi-primary) 8%, transparent) 0%, transparent 100%)',
               }}
             />
             <div
-              className="absolute w-[220px] h-[220px] rounded-full -bottom-[90px] -left-[80px] pointer-events-none"
+              className="pointer-events-none absolute -bottom-[90px] -left-[80px] h-[220px] w-[220px] rounded-full"
               style={{
-                background:
-                  "color-mix(in srgb, var(--lumi-primary) 14%, transparent)",
-                filter: "blur(56px)",
+                background: 'color-mix(in srgb, var(--lumi-primary) 14%, transparent)',
+                filter: 'blur(56px)',
               }}
             />
             <div
-              className="absolute w-[150px] h-[150px] rounded-full top-[24px] -right-[44px] pointer-events-none"
+              className="pointer-events-none absolute top-[24px] -right-[44px] h-[150px] w-[150px] rounded-full"
               style={{
-                background:
-                  "color-mix(in srgb, var(--lumi-secondary) 14%, transparent)",
-                filter: "blur(48px)",
+                background: 'color-mix(in srgb, var(--lumi-secondary) 14%, transparent)',
+                filter: 'blur(48px)',
               }}
             />
 
@@ -519,13 +498,13 @@ export default function LoginContent() {
               STARS.map((star) => (
                 <motion.div
                   key={star.id}
-                  className="absolute rounded-full pointer-events-none"
+                  className="pointer-events-none absolute rounded-full"
                   style={{
                     left: `${star.x}%`,
                     top: `${star.y}%`,
                     width: star.size,
                     height: star.size,
-                    background: "var(--lumi-fg)",
+                    background: 'var(--lumi-fg)',
                     boxShadow: `0 0 ${star.size * 2}px var(--lumi-primary)`,
                   }}
                   animate={{
@@ -536,7 +515,7 @@ export default function LoginContent() {
                     duration: star.dur,
                     delay: star.delay,
                     repeat: Infinity,
-                    ease: "easeInOut",
+                    ease: 'easeInOut',
                   }}
                 />
               ))}
@@ -544,55 +523,45 @@ export default function LoginContent() {
             {/* Pet with aura rings */}
             <motion.div
               variants={leftItem}
-              className="relative flex items-center justify-center mb-5"
+              className="relative mb-5 flex items-center justify-center"
             >
               <div
-                className="absolute rounded-full pointer-events-none"
+                className="pointer-events-none absolute rounded-full"
                 style={{
                   width: 160,
                   height: 160,
                   background:
-                    "radial-gradient(circle, transparent 38%, color-mix(in srgb, var(--lumi-primary) 8%, transparent) 60%, transparent 80%)",
-                  border:
-                    "1px solid color-mix(in srgb, var(--lumi-primary) 12%, transparent)",
-                  animation: reduced
-                    ? "none"
-                    : "lumi-ring-pulse-slow 4.5s ease-in-out infinite",
+                    'radial-gradient(circle, transparent 38%, color-mix(in srgb, var(--lumi-primary) 8%, transparent) 60%, transparent 80%)',
+                  border: '1px solid color-mix(in srgb, var(--lumi-primary) 12%, transparent)',
+                  animation: reduced ? 'none' : 'lumi-ring-pulse-slow 4.5s ease-in-out infinite',
                 }}
               />
               <div
-                className="absolute rounded-full pointer-events-none"
+                className="pointer-events-none absolute rounded-full"
                 style={{
                   width: 132,
                   height: 132,
                   background:
-                    "radial-gradient(circle, transparent 30%, color-mix(in srgb, var(--lumi-primary) 14%, transparent) 55%, transparent 75%)",
-                  border:
-                    "1px solid color-mix(in srgb, var(--lumi-primary) 22%, transparent)",
-                  animation: reduced
-                    ? "none"
-                    : "lumi-ring-pulse 3.5s ease-in-out infinite",
+                    'radial-gradient(circle, transparent 30%, color-mix(in srgb, var(--lumi-primary) 14%, transparent) 55%, transparent 75%)',
+                  border: '1px solid color-mix(in srgb, var(--lumi-primary) 22%, transparent)',
+                  animation: reduced ? 'none' : 'lumi-ring-pulse 3.5s ease-in-out infinite',
                 }}
               />
               <div
-                className="absolute rounded-full pointer-events-none"
+                className="pointer-events-none absolute rounded-full"
                 style={{
                   width: 108,
                   height: 108,
                   background:
-                    "radial-gradient(circle, color-mix(in srgb, var(--lumi-primary) 18%, transparent) 0%, color-mix(in srgb, var(--lumi-secondary) 10%, transparent) 50%, transparent 75%)",
-                  filter: "blur(8px)",
-                  animation: reduced
-                    ? "none"
-                    : "lumi-ring-pulse 2.8s ease-in-out infinite 0.6s",
+                    'radial-gradient(circle, color-mix(in srgb, var(--lumi-primary) 18%, transparent) 0%, color-mix(in srgb, var(--lumi-secondary) 10%, transparent) 50%, transparent 75%)',
+                  filter: 'blur(8px)',
+                  animation: reduced ? 'none' : 'lumi-ring-pulse 2.8s ease-in-out infinite 0.6s',
                 }}
               />
               <div
                 style={{
-                  animation: reduced
-                    ? "none"
-                    : "lumi-pet-float 5s ease-in-out infinite",
-                  position: "relative",
+                  animation: reduced ? 'none' : 'lumi-pet-float 5s ease-in-out infinite',
+                  position: 'relative',
                   zIndex: 2,
                 }}
               >
@@ -604,7 +573,7 @@ export default function LoginContent() {
                   priority
                   style={{
                     filter:
-                      "drop-shadow(0 0 12px color-mix(in srgb, var(--lumi-primary) 55%, transparent)) drop-shadow(0 0 28px color-mix(in srgb, var(--lumi-secondary) 25%, transparent))",
+                      'drop-shadow(0 0 12px color-mix(in srgb, var(--lumi-primary) 55%, transparent)) drop-shadow(0 0 28px color-mix(in srgb, var(--lumi-secondary) 25%, transparent))',
                   }}
                 />
               </div>
@@ -613,14 +582,14 @@ export default function LoginContent() {
             {/* Brand title */}
             <motion.p
               variants={leftItem}
-              className="text-[2.8rem] font-bold tracking-tight leading-none select-none relative z-10 bg-gradient-to-br from-lumi-fg via-lumi-primary to-lumi-secondary bg-clip-text text-transparent"
+              className="relative z-10 bg-gradient-to-br from-lumi-fg via-lumi-primary to-lumi-secondary bg-clip-text text-[2.8rem] leading-none font-bold tracking-tight text-transparent select-none"
             >
               Lumi
             </motion.p>
 
             <motion.p
               variants={leftItem}
-              className="text-[0.8rem] text-lumi-muted/55 mt-2 uppercase tracking-[0.12em] relative z-10"
+              className="relative z-10 mt-2 text-[0.8rem] tracking-[0.12em] text-lumi-muted/55 uppercase"
             >
               あなたの習慣の相棒
             </motion.p>
@@ -628,13 +597,11 @@ export default function LoginContent() {
             {/* Feature badge */}
             <motion.span
               variants={leftItem}
-              className="mt-4 inline-flex items-center gap-1.5 text-[0.68rem] px-3 py-1.5 rounded-full relative z-10"
+              className="relative z-10 mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.68rem]"
               style={{
-                border:
-                  "1px solid color-mix(in srgb, var(--lumi-secondary) 30%, transparent)",
-                color: "color-mix(in srgb, var(--lumi-secondary) 85%, white)",
-                background:
-                  "color-mix(in srgb, var(--lumi-secondary) 9%, transparent)",
+                border: '1px solid color-mix(in srgb, var(--lumi-secondary) 30%, transparent)',
+                color: 'color-mix(in srgb, var(--lumi-secondary) 85%, white)',
+                background: 'color-mix(in srgb, var(--lumi-secondary) 9%, transparent)',
               }}
             >
               ✦ 感情を持つペットと共に成長
@@ -646,31 +613,36 @@ export default function LoginContent() {
             variants={rightContainer}
             initial="hidden"
             animate="visible"
-            className="flex-[1.2] flex flex-col justify-center px-8 py-10 backdrop-blur-2xl relative"
+            className="relative flex flex-[1.2] flex-col justify-center px-8 py-10 backdrop-blur-2xl"
             style={{
               background:
-                "linear-gradient(160deg, color-mix(in srgb, var(--lumi-base) 92%, transparent) 0%, color-mix(in srgb, var(--lumi-base) 88%, transparent) 100%)",
+                'linear-gradient(160deg, color-mix(in srgb, var(--lumi-base) 92%, transparent) 0%, color-mix(in srgb, var(--lumi-base) 88%, transparent) 100%)',
             }}
           >
             {/* Corner glow */}
             <div
-              className="absolute top-0 right-0 w-[180px] h-[180px] rounded-full pointer-events-none"
+              className="pointer-events-none absolute top-0 right-0 h-[180px] w-[180px] rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, color-mix(in srgb, var(--lumi-secondary) 6%, transparent) 0%, transparent 70%)",
-                filter: "blur(40px)",
-                transform: "translate(40%, -40%)",
+                  'radial-gradient(circle, color-mix(in srgb, var(--lumi-secondary) 6%, transparent) 0%, transparent 70%)',
+                filter: 'blur(40px)',
+                transform: 'translate(40%, -40%)',
               }}
             />
 
             {/* Heading */}
             <motion.div variants={rightItem} className="mb-7">
-              <h1 className="text-[1.5rem] font-bold text-lumi-fg tracking-tight leading-tight">
+              <h1 className="text-[1.5rem] leading-tight font-bold tracking-tight text-lumi-fg">
                 おかえりなさい
               </h1>
-              <p className="text-[0.8rem] text-lumi-muted/50 mt-1.5">
+              <p className="mt-1.5 text-[0.8rem] text-lumi-muted/50">
                 アカウントにログインして続きをはじめましょう
               </p>
+            </motion.div>
+
+            {/* Guest sign-in */}
+            <motion.div variants={rightItem} className="mb-3">
+              <GuestLoginButton />
             </motion.div>
 
             {/* Google sign-in (disabled) */}
@@ -680,42 +652,35 @@ export default function LoginContent() {
                 variant="outline"
                 disabled
                 aria-disabled="true"
-                className="w-full h-auto py-2.5 rounded-xl text-sm text-lumi-muted/65 hover:text-lumi-muted/65 cursor-not-allowed gap-2.5"
+                className="h-auto w-full cursor-not-allowed gap-2.5 rounded-xl py-2.5 text-sm text-lumi-muted/65 hover:text-lumi-muted/65"
                 style={{
-                  background:
-                    "color-mix(in srgb, var(--lumi-surface) 25%, transparent)",
-                  border:
-                    "1px solid color-mix(in srgb, var(--lumi-primary) 18%, transparent)",
+                  background: 'color-mix(in srgb, var(--lumi-surface) 25%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--lumi-primary) 18%, transparent)',
                 }}
               >
                 <GoogleIcon />
                 Googleで続ける
-                <span className="ml-auto text-[0.6rem] text-lumi-muted/35 font-normal">
+                <span className="ml-auto text-[0.6rem] font-normal text-lumi-muted/35">
                   近日公開
                 </span>
               </Button>
             </motion.div>
 
             {/* OR divider */}
-            <motion.div
-              variants={rightItem}
-              className="flex items-center gap-3 my-6"
-            >
+            <motion.div variants={rightItem} className="my-6 flex items-center gap-3">
               <div
-                className="flex-1 h-px"
+                className="h-px flex-1"
                 style={{
                   background:
-                    "linear-gradient(90deg, transparent, color-mix(in srgb, var(--lumi-primary) 16%, transparent))",
+                    'linear-gradient(90deg, transparent, color-mix(in srgb, var(--lumi-primary) 16%, transparent))',
                 }}
               />
-              <span className="text-[0.7rem] tracking-[0.06em] text-lumi-muted/35">
-                または
-              </span>
+              <span className="text-[0.7rem] tracking-[0.06em] text-lumi-muted/35">または</span>
               <div
-                className="flex-1 h-px"
+                className="h-px flex-1"
                 style={{
                   background:
-                    "linear-gradient(90deg, color-mix(in srgb, var(--lumi-primary) 16%, transparent), transparent)",
+                    'linear-gradient(90deg, color-mix(in srgb, var(--lumi-primary) 16%, transparent), transparent)',
                 }}
               />
             </motion.div>
@@ -725,21 +690,17 @@ export default function LoginContent() {
               <LoginForm reduced={reduced} />
             </motion.div>
 
-
             {/* Bottom links */}
-            <motion.div
-              variants={rightItem}
-              className="flex justify-between mt-5 text-[0.73rem]"
-            >
+            <motion.div variants={rightItem} className="mt-5 flex justify-between text-[0.73rem]">
               <Link
                 href="/send-reset-password-email"
-                className="text-lumi-primary/60 transition-all duration-200 hover:text-lumi-primary/90 hover:underline underline-offset-2"
+                className="text-lumi-primary/60 underline-offset-2 transition-all duration-200 hover:text-lumi-primary/90 hover:underline"
               >
                 パスワードをお忘れですか？
               </Link>
               <Link
                 href="/register"
-                className="text-lumi-primary/60 transition-all duration-200 hover:text-lumi-primary/90 hover:underline underline-offset-2"
+                className="text-lumi-primary/60 underline-offset-2 transition-all duration-200 hover:text-lumi-primary/90 hover:underline"
               >
                 新規登録はこちら
               </Link>
@@ -747,10 +708,10 @@ export default function LoginContent() {
 
             {/* Bottom line */}
             <div
-              className="absolute bottom-0 left-8 right-8 h-px pointer-events-none"
+              className="pointer-events-none absolute right-8 bottom-0 left-8 h-px"
               style={{
                 background:
-                  "linear-gradient(90deg, transparent, color-mix(in srgb, var(--lumi-primary) 10%, transparent) 50%, transparent)",
+                  'linear-gradient(90deg, transparent, color-mix(in srgb, var(--lumi-primary) 10%, transparent) 50%, transparent)',
               }}
             />
           </motion.div>

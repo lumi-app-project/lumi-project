@@ -1,12 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChatRoom, Session } from "./consultation.type";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ChatRoom, Session } from './consultation.type';
 
-export const consultationQueryKey = ["consultation"] as const;
-export const sessionsQueryKey = ["sessions"] as const;
+export const consultationQueryKey = ['consultation'] as const;
+export const sessionsQueryKey = ['sessions'] as const;
 
 const fetchSessions = async (): Promise<Session[]> => {
-  const res = await fetch("/api/consultation");
-  if (!res.ok) throw new Error("failed to fetch sessions");
+  const res = await fetch('/api/consultation');
+  if (!res.ok) throw new Error('failed to fetch sessions');
   return res.json();
 };
 
@@ -23,8 +23,8 @@ export const useDeleteSessionMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (sessionId: string) => {
-      const res = await fetch(`/api/consultation/${sessionId}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("failed to delete session");
+      const res = await fetch(`/api/consultation/${sessionId}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('failed to delete session');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: sessionsQueryKey });
@@ -37,8 +37,8 @@ export const useCreateSessionMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (): Promise<string> => {
-      const res = await fetch("/api/consultation", { method: "POST" });
-      if (!res.ok) throw new Error("failed to create session");
+      const res = await fetch('/api/consultation', { method: 'POST' });
+      if (!res.ok) throw new Error('failed to create session');
       const { sessionId } = await res.json();
       return sessionId;
     },
@@ -53,11 +53,11 @@ export const useUpdateSessionTitleMutation = () => {
   return useMutation({
     mutationFn: async ({ sessionId, title }: { sessionId: string; title: string }) => {
       const res = await fetch(`/api/consultation/${sessionId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title }),
       });
-      if (!res.ok) throw new Error("failed to update session title");
+      if (!res.ok) throw new Error('failed to update session title');
     },
     onSuccess: (_data, { sessionId }) => {
       queryClient.invalidateQueries({ queryKey: sessionsQueryKey });
@@ -68,14 +68,11 @@ export const useUpdateSessionTitleMutation = () => {
 
 const fetchChatRoom = async (sessionId: string): Promise<ChatRoom> => {
   const res = await fetch(`/api/consultation/${sessionId}`);
-  if (!res.ok) throw new Error("failed to fetch chat room");
+  if (!res.ok) throw new Error('failed to fetch chat room');
   return res.json();
 };
 
-export const useConsulQuery = (
-  sessionId: string,
-  options?: { initialData?: ChatRoom }
-) => {
+export const useConsulQuery = (sessionId: string, options?: { initialData?: ChatRoom }) => {
   return useQuery({
     queryKey: [...consultationQueryKey, sessionId],
     queryFn: () => fetchChatRoom(sessionId),
@@ -91,11 +88,16 @@ export const useConsultation = (sessionId: string) => {
   const sendMessageMutation = useMutation({
     mutationFn: async (content: string) => {
       const res = await fetch(`/api/consultation/${sessionId}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content }),
       });
-      if (!res.ok) throw new Error("failed to send message");
+      // ゲストの送信上限（429）は画面に出すため、サーバーの文言をそのまま使う
+      if (res.status === 429) {
+        const { error } = await res.json();
+        throw new Error(error);
+      }
+      if (!res.ok) throw new Error('送信に失敗しました。もう一度お試しください');
       return res.json();
     },
     onSuccess: () => {
