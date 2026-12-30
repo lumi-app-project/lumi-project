@@ -7,10 +7,10 @@
         - pet.trust & pet.exhaustionを元にpet.intimate_level更新
 */
 
-import { petRepository } from "./pet.repository";
-import type { Pet, UpdatePetType } from "./pet.type";
+import { petRepository } from './pet.repository';
+import type { Pet, UpdatePetType } from './pet.type';
 
 export const petService = {
-    get: async () => petRepository.get(),
-    update: async (input: UpdatePetType) => petRepository.update(input),
-}
+  get: async () => petRepository.get(),
+  update: async (input: UpdatePetType) => petRepository.update(input),
+};

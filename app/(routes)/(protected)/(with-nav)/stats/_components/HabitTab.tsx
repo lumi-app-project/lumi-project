@@ -1,6 +1,6 @@
-import { HABIT_TYPE_LABELS, type Habit, type HabitTypeKey } from "@/app/features/habit/habit.type";
-import { useMemo, useState } from "react";
-import { Dumbbell, BookOpen, UtensilsCrossed, Moon, Sparkles } from "lucide-react";
+import { HABIT_TYPE_LABELS, type Habit, type HabitTypeKey } from '@/app/features/habit/habit.type';
+import { useMemo, useState } from 'react';
+import { Dumbbell, BookOpen, UtensilsCrossed, Moon, Sparkles } from 'lucide-react';
 
 interface HabitTabProps {
   habits: Habit[];
@@ -27,7 +27,7 @@ function getHabitTypeKey(type: string | undefined): HabitTypeKey {
   return 'others';
 }
 
-export function HabitTab({ habits }: HabitTabProps ) {
+export function HabitTab({ habits }: HabitTabProps) {
   const [activeHabitId, setActiveHabitId] = useState<string>('');
 
   const activeHabit = useMemo(() => {

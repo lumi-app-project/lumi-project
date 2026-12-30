@@ -1,22 +1,22 @@
-import { habitService } from "@/app/features/habit/habit.service";
-import { NextRequest, NextResponse } from "next/server";
+import { habitService } from '@/app/features/habit/habit.service';
+import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET() {
-    const data = await habitService.getAll();
-    
-    if(!data) return NextResponse.json({ error: "there is no habit data found"}, { status: 500});
-    return NextResponse.json(data); //デプロイ時には成功メッセージオンリーにする
+  const data = await habitService.getAll();
+
+  if (!data) return NextResponse.json({ error: 'there is no habit data found' }, { status: 500 });
+  return NextResponse.json(data); //デプロイ時には成功メッセージオンリーにする
 }
 
 export async function POST(req: NextRequest) {
-    const body = await req.json();
-    const data = await habitService.create(body);
-    
-    return NextResponse.json({message: "successed to create a new habit data", data}, { status: 200});
+  const body = await req.json();
+  const data = await habitService.create(body);
+
+  return NextResponse.json(
+    { message: 'successed to create a new habit data', data },
+    { status: 200 },
+  );
 }
-
-
-
 
 //旧仕様でのHTTPメソッド
 // export async function GET() {
@@ -37,15 +37,13 @@ export async function POST(req: NextRequest) {
 //     return NextResponse.json({ habits: data});
 // }
 
-
-
 // export async function POST(req: NextRequest) {
 //     const supabase = await createClient();
 
 //     const { data: { user }, error: authError } = await supabase.auth.getUser();
 //     if(authError || !user) {
 //         return NextResponse.json({error: "Unauthorized"}, { status: 401});
-//     } 
+//     }
 
 //     try {
 //         const body = await req.json();
@@ -66,7 +64,7 @@ export async function POST(req: NextRequest) {
 //         if(error) return NextResponse.json({ error: error.message}, { status: 500});
 
 //         return NextResponse.json({ message: "NEW HABIT POST SUCCESS", data});
-//     } catch { 
+//     } catch {
 //         return NextResponse.json({ error: "Invalid request body"}, { status: 400});
 //     }
 // }

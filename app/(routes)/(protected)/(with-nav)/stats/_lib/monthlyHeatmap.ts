@@ -1,12 +1,12 @@
-import type { Habit } from "@/app/features/habit/habit.type";
-import type { HabitLog } from "@/app/features/habitLog/habitLog.type";
+import type { Habit } from '@/app/features/habit/habit.type';
+import type { HabitLog } from '@/app/features/habitLog/habitLog.type';
 import {
   toLoggedOnSet,
   calcCurrentStreak,
   calcBestStreak,
   calcAchievementRate,
-} from "@/app/features/habitLog/habitLog.logic";
-import { getJstDateStr } from "@/app/utils/getJstDateStr";
+} from '@/app/features/habitLog/habitLog.logic';
+import { getJstDateStr } from '@/app/utils/getJstDateStr';
 
 export type DailyHeatmapCell = {
   day: number;
@@ -37,7 +37,7 @@ export function buildMonthlyHeatmap(
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const firstWeekday = new Date(year, month, 1).getDay();
   const todayStr = getJstDateStr(today);
-  const todayDate = Number(todayStr.split("-")[2]);
+  const todayDate = Number(todayStr.split('-')[2]);
 
   const isCurrentMonth = year === today.getFullYear() && month === today.getMonth();
   const createdAt = habit.created_at ? new Date(habit.created_at) : today;
@@ -62,7 +62,7 @@ export function buildMonthlyHeatmap(
   }
 
   const loggedOnSet = toLoggedOnSet(logs, habit.id);
-  const pad = (n: number) => String(n).padStart(2, "0");
+  const pad = (n: number) => String(n).padStart(2, '0');
   const dateStrOf = (day: number) => `${year}-${pad(month + 1)}-${pad(day)}`;
 
   const cells: DailyHeatmapCell[] = [];

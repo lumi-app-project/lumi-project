@@ -4,7 +4,7 @@ type HabitTypeRanking = {
   meal: number;
   sleeping: number;
   others: number;
-}
+};
 
 export type Profile = {
   id: string;
@@ -16,8 +16,6 @@ export type Profile = {
   typeRankingScore: HabitTypeRanking;
   createdAt: string;
   updatedAt: string;
-}
+};
 
-
-
-export type UpdateProfileInput = Partial<Omit<Profile, "id" | "createdAt" | "updatedAt">>;
+export type UpdateProfileInput = Partial<Omit<Profile, 'id' | 'createdAt' | 'updatedAt'>>;

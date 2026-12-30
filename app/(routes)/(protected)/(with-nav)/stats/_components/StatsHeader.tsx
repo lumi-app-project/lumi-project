@@ -1,9 +1,9 @@
-import { ArrowLeft, MoonStar } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { ArrowLeft, MoonStar } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export function StatsHeader() {
   const router = useRouter();
-  
+
   return (
     <div className="mb-4 flex items-center justify-between">
       <button

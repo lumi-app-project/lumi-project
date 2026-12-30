@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 
 export function HabitItem({ habit }: { habit: Habit }) {
   const { deleteHabit, checkHabit } = useHabits();
-  const router = useRouter();    
+  const router = useRouter();
 
   return (
     <Card

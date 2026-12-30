@@ -1,4 +1,4 @@
-import type { HabitLog } from "./habitLog.type";
+import type { HabitLog } from './habitLog.type';
 
 export function toLoggedOnSet(logs: HabitLog[], habitId: string): Set<string> {
   const set = new Set<string>();
@@ -11,7 +11,7 @@ export function toLoggedOnSet(logs: HabitLog[], habitId: string): Set<string> {
 // "YYYY-MM-DD" 文字列同士の日数差分(a - b)。TZに依存しないようUTCで計算する。
 export function diffDaysStr(a: string, b: string): number {
   const toUtc = (s: string) => {
-    const [y, m, d] = s.split("-").map(Number);
+    const [y, m, d] = s.split('-').map(Number);
     return Date.UTC(y, m - 1, d);
   };
   return Math.round((toUtc(a) - toUtc(b)) / 86_400_000);
@@ -19,10 +19,10 @@ export function diffDaysStr(a: string, b: string): number {
 
 // "YYYY-MM-DD" 文字列に日数を加算する。TZに依存しないようUTCで計算する。
 export function addDaysStr(dateStr: string, delta: number): string {
-  const [y, m, d] = dateStr.split("-").map(Number);
+  const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
   dt.setUTCDate(dt.getUTCDate() + delta);
-  return dt.toISOString().split("T")[0];
+  return dt.toISOString().split('T')[0];
 }
 
 export function calcCurrentStreak(loggedOnSet: Set<string>, baseDateStr: string): number {

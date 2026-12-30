@@ -1,4 +1,4 @@
-import { Message } from "./consultation.type";
+import { Message } from './consultation.type';
 
 export const LUMI_SYSTEM_PROMPT = `
 あなたは[Lumi]という名の感情をもつペットコンパニオンです。
@@ -18,16 +18,16 @@ export const LUMI_SYSTEM_PROMPT = `
 `.trim();
 
 export function buildConversationContext(messages: Message[]): string {
-  if (messages.length === 0) return "";
+  if (messages.length === 0) return '';
 
   const history = messages
     .map((msg) => {
-      const speaker = msg.role === "user" ? "ユーザー" : "Lumi";
+      const speaker = msg.role === 'user' ? 'ユーザー' : 'Lumi';
       return `${speaker} : ${msg.content}`;
     })
-    .join("\n");
+    .join('\n');
 
-  return ` [これまでの会話履歴] \n ${history}`
+  return ` [これまでの会話履歴] \n ${history}`;
 }
 
 export function buildPrompt(messages: Message[], userContent: string): string {

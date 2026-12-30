@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -8,22 +8,26 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Field, FieldGroup } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Plus } from "lucide-react"
+} from '@/components/ui/dialog';
+import { Field, FieldGroup } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Plus } from 'lucide-react';
 
 export function RegisterHabitDialog() {
   return (
     <Dialog>
       <form>
         <DialogTrigger asChild>
-          <Button variant="outline" size="sm" className="text-lumi-primary border-2 border-lumi-secondary">
-            <Plus size={24}/>
+          <Button
+            variant="outline"
+            size="sm"
+            className="border-2 border-lumi-secondary text-lumi-primary"
+          >
+            <Plus size={24} />
           </Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-sm bg-lumi-base/80">
+        <DialogContent className="bg-lumi-base/80 sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>登録ダイアログ</DialogTitle>
             <DialogDescription className="text-center">
@@ -49,5 +53,5 @@ export function RegisterHabitDialog() {
         </DialogContent>
       </form>
     </Dialog>
-  )
+  );
 }

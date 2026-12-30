@@ -1,5 +1,5 @@
-const PRIMARY = "#7fa2e6";
-const MID = "#5a85cc";
+const PRIMARY = '#7fa2e6';
+const MID = '#5a85cc';
 
 function ExerciseIcon({ size }: { size: number }) {
   return (
@@ -26,13 +26,67 @@ function StudyIcon({ size }: { size: number }) {
       {/* Spine */}
       <path d="M22 10 L22 34" stroke="#1c2238" strokeWidth="2" strokeLinecap="round" />
       {/* Left text lines */}
-      <line x1="10" y1="19" x2="20" y2="18" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
-      <line x1="10" y1="23" x2="20" y2="22" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
-      <line x1="10" y1="27" x2="18" y2="26" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+      <line
+        x1="10"
+        y1="19"
+        x2="20"
+        y2="18"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <line
+        x1="10"
+        y1="23"
+        x2="20"
+        y2="22"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <line
+        x1="10"
+        y1="27"
+        x2="18"
+        y2="26"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
       {/* Right text lines */}
-      <line x1="24" y1="18" x2="34" y2="19" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
-      <line x1="24" y1="22" x2="34" y2="23" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
-      <line x1="26" y1="26" x2="34" y2="27" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+      <line
+        x1="24"
+        y1="18"
+        x2="34"
+        y2="19"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <line
+        x1="24"
+        y1="22"
+        x2="34"
+        y2="23"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <line
+        x1="26"
+        y1="26"
+        x2="34"
+        y2="27"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
     </svg>
   );
 }
@@ -59,9 +113,27 @@ function MealIcon({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
       {/* Steam */}
-      <path d="M 15 17 C 11 13 19 10 15 6" stroke={PRIMARY} strokeWidth="2.5" strokeLinecap="round" fill="none" />
-      <path d="M 22 16 C 18 12 26 9 22 5" stroke={PRIMARY} strokeWidth="2.5" strokeLinecap="round" fill="none" />
-      <path d="M 29 17 C 25 13 33 10 29 6" stroke={PRIMARY} strokeWidth="2.5" strokeLinecap="round" fill="none" />
+      <path
+        d="M 15 17 C 11 13 19 10 15 6"
+        stroke={PRIMARY}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M 22 16 C 18 12 26 9 22 5"
+        stroke={PRIMARY}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M 29 17 C 25 13 33 10 29 6"
+        stroke={PRIMARY}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        fill="none"
+      />
       {/* Bowl body */}
       <path d="M 6 24 Q 6 39 22 39 Q 38 39 38 24 Z" fill={PRIMARY} />
       {/* Bowl rim */}
@@ -76,10 +148,7 @@ function OtherIcon({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
       {/* 4-point sparkle */}
-      <path
-        d="M 22 4 L 27 17 L 40 22 L 27 27 L 22 40 L 17 27 L 4 22 L 17 17 Z"
-        fill={PRIMARY}
-      />
+      <path d="M 22 4 L 27 17 L 40 22 L 27 27 L 22 40 L 17 27 L 4 22 L 17 17 Z" fill={PRIMARY} />
       {/* Small accent dots at corners */}
       <circle cx="10" cy="10" r="2" fill={PRIMARY} opacity="0.55" />
       <circle cx="34" cy="10" r="2" fill={PRIMARY} opacity="0.55" />
@@ -91,14 +160,19 @@ function OtherIcon({ size }: { size: number }) {
   );
 }
 
-
 export function HabitTypeIcon({ type, size = 40 }: { type: string; size?: number }) {
   switch (type) {
-    case "exercises": return <ExerciseIcon size={size} />;
-    case "study":     return <StudyIcon size={size} />;
-    case "sleeping":  return <SleepIcon size={size} />;
-    case "meal":      return <MealIcon size={size} />;
-    case "others":    return <OtherIcon size={size} />;
-    default:          return <OtherIcon size={size} />;
+    case 'exercises':
+      return <ExerciseIcon size={size} />;
+    case 'study':
+      return <StudyIcon size={size} />;
+    case 'sleeping':
+      return <SleepIcon size={size} />;
+    case 'meal':
+      return <MealIcon size={size} />;
+    case 'others':
+      return <OtherIcon size={size} />;
+    default:
+      return <OtherIcon size={size} />;
   }
 }
