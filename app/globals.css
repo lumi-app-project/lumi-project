@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -45,23 +45,23 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Lumi カラートークン — bg-lumi-* / text-lumi-* / border-lumi-* として使用可能 */
-  --color-lumi-base:           var(--lumi-base);
-  --color-lumi-surface:        var(--lumi-surface);
-  --color-lumi-primary:        var(--lumi-primary);
-  --color-lumi-primary-hover:  var(--lumi-primary-hover);
-  --color-lumi-secondary:      var(--lumi-secondary);
-  --color-lumi-border:         var(--lumi-border);
-  --color-lumi-muted:          var(--lumi-muted);
-  --color-lumi-fg:             var(--lumi-fg);
-  --color-lumi-track:          var(--lumi-track);
-  --color-lumi-pet-owl:        var(--lumi-pet-owl);
-  --color-lumi-pet-lumi:       var(--lumi-pet-lumi);
+  --color-lumi-base: var(--lumi-base);
+  --color-lumi-surface: var(--lumi-surface);
+  --color-lumi-primary: var(--lumi-primary);
+  --color-lumi-primary-hover: var(--lumi-primary-hover);
+  --color-lumi-secondary: var(--lumi-secondary);
+  --color-lumi-border: var(--lumi-border);
+  --color-lumi-muted: var(--lumi-muted);
+  --color-lumi-fg: var(--lumi-fg);
+  --color-lumi-track: var(--lumi-track);
+  --color-lumi-pet-owl: var(--lumi-pet-owl);
+  --color-lumi-pet-lumi: var(--lumi-pet-lumi);
   --color-lumi-chart-inactive: var(--lumi-chart-inactive);
   --color-lumi-chart-exercise: var(--lumi-chart-exercise);
-  --color-lumi-chart-study:    var(--lumi-chart-study);
-  --color-lumi-chart-food:     var(--lumi-chart-food);
-  --color-lumi-chart-sleep:    var(--lumi-chart-sleep);
-  --color-lumi-chart-other:    var(--lumi-chart-other);
+  --color-lumi-chart-study: var(--lumi-chart-study);
+  --color-lumi-chart-food: var(--lumi-chart-food);
+  --color-lumi-chart-sleep: var(--lumi-chart-sleep);
+  --color-lumi-chart-other: var(--lumi-chart-other);
 }
 
 /* ライトモード */
@@ -100,18 +100,18 @@
   --sidebar-ring: oklch(0.708 0 0);
 
   /* Lumi パレット — ライトモード */
-  --lumi-base:          #f5f6fc; /* メイン背景 */
-  --lumi-surface:       #ffffff; /* カード/パネル */
-  --lumi-primary:       #4a7ef5; /* Lumiブルー */
+  --lumi-base: #f5f6fc; /* メイン背景 */
+  --lumi-surface: #ffffff; /* カード/パネル */
+  --lumi-primary: #4a7ef5; /* Lumiブルー */
   --lumi-primary-hover: #1ea8f0; /* Lumiシアン（ホバー） */
-  --lumi-secondary:     #8b5cf6; /* Lumiパープル */
-  --lumi-border:        #d0d5ed; /* ボーダー */
-  --lumi-muted:         #6872a3; /* ミュートテキスト */
-  --lumi-fg:            #1e2030; /* メインテキスト */
-  --lumi-track:         #e2e5f5; /* プログレスバー背景 */
-  --lumi-pet-owl:          #f0ebfa; /* Owlモードのペット背景 */
-  --lumi-pet-lumi:         #e8f0fe; /* Lumiモードのペット背景 */
-  --lumi-chart-inactive:   #b8c2e0; /* チャートの非アクティブ/未完了セグメント */
+  --lumi-secondary: #8b5cf6; /* Lumiパープル */
+  --lumi-border: #d0d5ed; /* ボーダー */
+  --lumi-muted: #6872a3; /* ミュートテキスト */
+  --lumi-fg: #1e2030; /* メインテキスト */
+  --lumi-track: #e2e5f5; /* プログレスバー背景 */
+  --lumi-pet-owl: #f0ebfa; /* Owlモードのペット背景 */
+  --lumi-pet-lumi: #e8f0fe; /* Lumiモードのペット背景 */
+  --lumi-chart-inactive: #b8c2e0; /* チャートの非アクティブ/未完了セグメント */
 }
 
 /* ダークモード（Tokyo Night） */
@@ -149,18 +149,18 @@
   --sidebar-ring: oklch(0.556 0 0);
 
   /* Lumi パレット — ダークモード（Tokyo Night） */
-  --lumi-base:          #1a1b26; /* メイン背景 */
-  --lumi-surface:       #24283b; /* カード/パネル */
-  --lumi-primary:       #7aa2f7; /* Lumiブルー */
+  --lumi-base: #1a1b26; /* メイン背景 */
+  --lumi-surface: #24283b; /* カード/パネル */
+  --lumi-primary: #7aa2f7; /* Lumiブルー */
   --lumi-primary-hover: #7dcfff; /* Lumiシアン（ホバー） */
-  --lumi-secondary:     #bb9af7; /* Lumiパープル */
-  --lumi-border:        #414868; /* ボーダー */
-  --lumi-muted:         #9aa5ce; /* ミュートテキスト */
-  --lumi-fg:            #c0caf5; /* メインテキスト */
-  --lumi-track:         #1c2238; /* プログレスバー背景 */
-  --lumi-pet-owl:          #2a1f4a; /* Owlモードのペット背景 */
-  --lumi-pet-lumi:         #1e2a40; /* Lumiモードのペット背景 */
-  --lumi-chart-inactive:   #3b4a7a; /* チャートの非アクティブ/未完了セグメント */
+  --lumi-secondary: #bb9af7; /* Lumiパープル */
+  --lumi-border: #414868; /* ボーダー */
+  --lumi-muted: #9aa5ce; /* ミュートテキスト */
+  --lumi-fg: #c0caf5; /* メインテキスト */
+  --lumi-track: #1c2238; /* プログレスバー背景 */
+  --lumi-pet-owl: #2a1f4a; /* Owlモードのペット背景 */
+  --lumi-pet-lumi: #1e2a40; /* Lumiモードのペット背景 */
+  --lumi-chart-inactive: #3b4a7a; /* チャートの非アクティブ/未完了セグメント */
 }
 
 @layer base {

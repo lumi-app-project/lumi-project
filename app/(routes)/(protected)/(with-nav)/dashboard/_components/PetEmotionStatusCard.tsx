@@ -1,37 +1,36 @@
-import { Pet } from "@/app/features/pet/pet.type";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Label } from "@/components/ui/label";
-import { Battery, Heart } from "lucide-react";
+import { Pet } from '@/app/features/pet/pet.type';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Label } from '@/components/ui/label';
+import { Battery, Heart } from 'lucide-react';
 
 export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
   const prefersReducedMotion = useReducedMotion();
 
   const expressionConfig = {
     joy: {
-      label: "Joy",
-      labelJa: "喜び",
-      color: "text-[#e0af68]",
-      bg: "bg-[#e0af68]/15",
-      border: "border-[#e0af68]/40",
-      dot: "bg-[#e0af68]",
+      label: 'Joy',
+      labelJa: '喜び',
+      color: 'text-[#e0af68]',
+      bg: 'bg-[#e0af68]/15',
+      border: 'border-[#e0af68]/40',
+      dot: 'bg-[#e0af68]',
     },
     neutral: {
-      label: "Neutral",
-      labelJa: "普通",
-      color: "text-[#9ece6a]",
-      bg: "bg-[#9ece6a]/15",
-      border: "border-[#9ece6a]/40",
-      dot: "bg-[#9ece6a]",
+      label: 'Neutral',
+      labelJa: '普通',
+      color: 'text-[#9ece6a]',
+      bg: 'bg-[#9ece6a]/15',
+      border: 'border-[#9ece6a]/40',
+      dot: 'bg-[#9ece6a]',
     },
   } as const;
 
-  const currentExpression = expressionConfig[pet.expression as keyof typeof expressionConfig] ?? expressionConfig.neutral;
+  const currentExpression =
+    expressionConfig[pet.expression as keyof typeof expressionConfig] ?? expressionConfig.neutral;
 
   const barAnimation = (value: number) =>
-    prefersReducedMotion
-      ? { width: `${value}%` }
-      : { width: [`0%`, `${value}%`] };
+    prefersReducedMotion ? { width: `${value}%` } : { width: [`0%`, `${value}%`] };
 
   const barTransition = prefersReducedMotion
     ? {}
@@ -41,13 +40,13 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
     <motion.div
       initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "easeOut" as const }}
+      transition={{ duration: 0.4, ease: 'easeOut' as const }}
       className="w-full max-w-70"
     >
-      <Card className="w-full bg-lumi-surface/50 backdrop-blur-md border border-lumi-border rounded-3xl overflow-hidden hover:border-lumi-secondary/30 transition-colors duration-300">
-        <CardHeader className="pb-3 pt-6 px-6">
+      <Card className="w-full overflow-hidden rounded-3xl border border-lumi-border bg-lumi-surface/50 backdrop-blur-md transition-colors duration-300 hover:border-lumi-secondary/30">
+        <CardHeader className="px-6 pt-6 pb-3">
           <div className="flex items-center justify-between gap-2">
-            <CardTitle className="text-sm font-bold text-lumi-fg tracking-wide">
+            <CardTitle className="text-sm font-bold tracking-wide text-lumi-fg">
               感情ステータス
             </CardTitle>
             {/* expression バッジ */}
@@ -59,15 +58,15 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.2 }}
                 className={[
-                  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border",
+                  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold',
                   currentExpression.bg,
                   currentExpression.border,
                   currentExpression.color,
-                ].join(" ")}
+                ].join(' ')}
                 aria-label={`現在の感情: ${currentExpression.labelJa}`}
               >
                 <span
-                  className={["w-1.5 h-1.5 rounded-full", currentExpression.dot].join(" ")}
+                  className={['h-1.5 w-1.5 rounded-full', currentExpression.dot].join(' ')}
                   aria-hidden="true"
                 />
                 {currentExpression.labelJa}
@@ -76,11 +75,11 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
           </div>
         </CardHeader>
 
-        <CardContent className="px-6 pb-6 space-y-5">
+        <CardContent className="space-y-5 px-6 pb-6">
           {/* 信頼値 */}
           <div className="space-y-2" role="group" aria-label="信頼値ステータス">
             <div className="flex items-center justify-between">
-              <Label className="flex items-center gap-2 text-xs font-semibold text-lumi-primary cursor-default">
+              <Label className="flex cursor-default items-center gap-2 text-xs font-semibold text-lumi-primary">
                 <Heart
                   size={14}
                   className="fill-lumi-primary text-lumi-primary"
@@ -89,7 +88,7 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
                 信頼値
               </Label>
               <span
-                className="text-sm font-bold tabular-nums text-lumi-primary"
+                className="text-sm font-bold text-lumi-primary tabular-nums"
                 aria-label={`信頼値 ${pet.trust} / 100`}
               >
                 {pet.trust}
@@ -97,7 +96,7 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
               </span>
             </div>
             <div
-              className="h-2.5 w-full bg-lumi-track rounded-full overflow-hidden"
+              className="h-2.5 w-full overflow-hidden rounded-full bg-lumi-track"
               role="progressbar"
               aria-valuenow={pet.trust}
               aria-valuemin={0}
@@ -107,8 +106,9 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
               <motion.div
                 className="h-full rounded-full"
                 style={{
-                  background: "linear-gradient(90deg, color-mix(in srgb, var(--lumi-primary) 50%, transparent) 0%, var(--lumi-primary) 60%, var(--lumi-primary-hover) 100%)",
-                  boxShadow: "0 0 8px 0 color-mix(in srgb, var(--lumi-primary) 50%, transparent)",
+                  background:
+                    'linear-gradient(90deg, color-mix(in srgb, var(--lumi-primary) 50%, transparent) 0%, var(--lumi-primary) 60%, var(--lumi-primary-hover) 100%)',
+                  boxShadow: '0 0 8px 0 color-mix(in srgb, var(--lumi-primary) 50%, transparent)',
                 }}
                 animate={barAnimation(pet.trust)}
                 transition={barTransition}
@@ -122,16 +122,12 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
           {/* 疲労度 */}
           <div className="space-y-2" role="group" aria-label="疲労度ステータス">
             <div className="flex items-center justify-between">
-              <Label className="flex items-center gap-2 text-xs font-semibold text-[#f7768e] cursor-default">
-                <Battery
-                  size={14}
-                  className="text-[#f7768e]"
-                  aria-hidden="true"
-                />
+              <Label className="flex cursor-default items-center gap-2 text-xs font-semibold text-[#f7768e]">
+                <Battery size={14} className="text-[#f7768e]" aria-hidden="true" />
                 疲労度
               </Label>
               <span
-                className="text-sm font-bold tabular-nums text-[#f7768e]"
+                className="text-sm font-bold text-[#f7768e] tabular-nums"
                 aria-label={`疲労度 ${pet.exhaustion} / 100`}
               >
                 {pet.exhaustion}
@@ -139,7 +135,7 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
               </span>
             </div>
             <div
-              className="h-2.5 w-full bg-lumi-track rounded-full overflow-hidden"
+              className="h-2.5 w-full overflow-hidden rounded-full bg-lumi-track"
               role="progressbar"
               aria-valuenow={pet.exhaustion}
               aria-valuemin={0}
@@ -149,8 +145,8 @@ export function PetEmotionStatusCard({ pet }: { pet: Pet }) {
               <motion.div
                 className="h-full rounded-full"
                 style={{
-                  background: "linear-gradient(90deg, #8c3130 0%, #f7768e 60%, #ff9e64 100%)",
-                  boxShadow: "0 0 8px 0 rgba(247,118,142,0.45)",
+                  background: 'linear-gradient(90deg, #8c3130 0%, #f7768e 60%, #ff9e64 100%)',
+                  boxShadow: '0 0 8px 0 rgba(247,118,142,0.45)',
                 }}
                 animate={barAnimation(pet.exhaustion)}
                 transition={barTransition}

@@ -1,31 +1,31 @@
-import { NextRequest, NextResponse } from "next/server";
-import { petService } from "@/app/features/pet/pet.service";
-import { getAuthUser } from "@/app/lib/auth";
+import { NextRequest, NextResponse } from 'next/server';
+import { petService } from '@/app/features/pet/pet.service';
+import { getAuthUser } from '@/app/lib/auth';
 
 export async function GET() {
-    const user = await getAuthUser();
+  const user = await getAuthUser();
 
-    if(!user) return NextResponse.json({ error: "Unauthorized"}, { status: 401});
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const data = await petService.get();
-    return NextResponse.json(data);
+  const data = await petService.get();
+  return NextResponse.json(data);
 }
 
 export async function PUT(req: NextRequest) {
-    try {
-        const body = await req.json();
-        const data = await petService.update(body);
-        return NextResponse.json({message: "success to update pet data", data}, { status: 200});
-    } catch (error) {
-        return NextResponse.json(`ERROR: ${error}`, {status: 401});
-    }
+  try {
+    const body = await req.json();
+    const data = await petService.update(body);
+    return NextResponse.json({ message: 'success to update pet data', data }, { status: 200 });
+  } catch (error) {
+    return NextResponse.json(`ERROR: ${error}`, { status: 401 });
+  }
 }
 
 //比較のために残す
 // export async function GET() {
 //     const supabase = await createClient();
 //     const { data: { user } } = await supabase.auth.getUser();
-    
+
 //     if(!user) {
 //         return NextResponse.json({ error: "Unauthorized"}, { status: 401});
 //     }

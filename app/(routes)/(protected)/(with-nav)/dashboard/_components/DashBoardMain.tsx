@@ -1,8 +1,3 @@
 export function DashBoardMain() {
-  return (
-    <main>
-
-    </main>
-  )
+  return <main></main>;
 }
-

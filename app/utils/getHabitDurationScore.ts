@@ -1,7 +1,7 @@
-import { Habit } from "../features/habit/habit.type";
+import { Habit } from '../features/habit/habit.type';
 
-export const getHabitDurationScore = (duration: Habit["duration"]): number => {
-  if (!duration) throw new Error("value of duration in empty");
+export const getHabitDurationScore = (duration: Habit['duration']): number => {
+  if (!duration) throw new Error('value of duration in empty');
 
   const durationNum: number = parseInt(duration);
 
@@ -16,6 +16,6 @@ export const getHabitDurationScore = (duration: Habit["duration"]): number => {
   } else if (durationNum > 120) {
     return 5;
   } else {
-    throw new Error("unvalid value");
+    throw new Error('unvalid value');
   }
 };

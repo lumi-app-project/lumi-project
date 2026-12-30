@@ -1,8 +1,8 @@
-import { consultationService } from "@/app/features/consultation/consultation.service";
-import { Main } from "../_components/main";
-import { Footer } from "../_components/Footer";
-import { ConsultationHeader } from "../_components/ConsultationHeader";
-import { DiscardEmptySessionOnLeave } from "../_components/DiscardEmptySessionOnLeave";
+import { consultationService } from '@/app/features/consultation/consultation.service';
+import { Main } from '../_components/main';
+import { Footer } from '../_components/Footer';
+import { ConsultationHeader } from '../_components/ConsultationHeader';
+import { DiscardEmptySessionOnLeave } from '../_components/DiscardEmptySessionOnLeave';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -16,8 +16,8 @@ export default async function ConsultationRoomPage({ params }: Props) {
   ]);
 
   return (
-    <div className="bg-lumi-base min-h-dvh">
-      <div className="flex flex-col h-dvh bg-lumi-base max-w-md mx-auto">
+    <div className="min-h-dvh bg-lumi-base">
+      <div className="mx-auto flex h-dvh max-w-md flex-col bg-lumi-base">
         <ConsultationHeader
           sessionId={sessionId}
           initialData={initialData}

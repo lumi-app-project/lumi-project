@@ -62,5 +62,6 @@ globals.cssに定義されたLumi CSS変数クラスを使用すること。
 - パスエイリアス: `@/*` → プロジェクトルート
 - ページコンポーネントは `_components/` サブディレクトリに配置
 - shadcn/uiコンポーネントは `components/ui/`
-- 認証なし（Supabase anon keyでの公開アクセス、MVP段階）
+- 認証: Supabase Auth（メール/パスワード）。未ログインのアクセスは `proxy.ts` で `/login` にリダイレクトする
+- ゲスト体験: Supabase の匿名サインイン（`signInAsGuest()`）。ゲスト判定は `app/lib/auth.ts` の `isGuestUser()`、クライアントでは `isGuestAtom`。詳細は `docs/GUEST_MODE_PLAN.md`
 - 環境変数: `.env.local` に `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `GEMINI_API_KEY`

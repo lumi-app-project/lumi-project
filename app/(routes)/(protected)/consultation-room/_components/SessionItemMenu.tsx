@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { useState } from 'react';
+import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from '@/components/ui/dropdown-menu';
 import {
   Dialog,
   DialogClose,
@@ -15,7 +15,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from '@/components/ui/dialog';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,11 +25,11 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Session, SESSION_TITLE_MAX_LENGTH } from "@/app/features/consultation/consultation.type";
-import { useUpdateSessionTitleMutation } from "@/app/features/consultation/consultation.state";
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Session, SESSION_TITLE_MAX_LENGTH } from '@/app/features/consultation/consultation.type';
+import { useUpdateSessionTitleMutation } from '@/app/features/consultation/consultation.state';
 
 interface Props {
   session: Session;
@@ -68,13 +68,13 @@ export function SessionItemMenu({ session, onDelete }: Props) {
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <button
-            className="p-1 text-lumi-muted hover:text-lumi-fg rounded transition-colors"
+            className="rounded p-1 text-lumi-muted transition-colors hover:text-lumi-fg"
             aria-label="メニューを開く"
           >
             <MoreHorizontal size={16} />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="z-60 bg-lumi-base border-lumi-border/30">
+        <DropdownMenuContent align="end" className="z-60 border-lumi-border/30 bg-lumi-base">
           <DropdownMenuItem onSelect={handleOpenEdit}>
             <Pencil size={14} />
             タイトル編集
@@ -88,7 +88,7 @@ export function SessionItemMenu({ session, onDelete }: Props) {
 
       {/* タイトル編集 */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="sm:max-w-sm bg-lumi-base border border-lumi-border/30">
+        <DialogContent className="border border-lumi-border/30 bg-lumi-base sm:max-w-sm">
           <form onSubmit={handleSave} className="space-y-4">
             <DialogHeader>
               <DialogTitle>タイトルを編集</DialogTitle>
@@ -100,7 +100,7 @@ export function SessionItemMenu({ session, onDelete }: Props) {
               disabled={updateTitle.isPending}
               aria-label="相談タイトル"
             />
-            <p className="text-xs text-lumi-muted text-right">
+            <p className="text-right text-xs text-lumi-muted">
               {trimmed.length}/{SESSION_TITLE_MAX_LENGTH}
             </p>
             <DialogFooter>
@@ -114,7 +114,7 @@ export function SessionItemMenu({ session, onDelete }: Props) {
                 className="bg-lumi-primary"
                 disabled={!isValid || updateTitle.isPending}
               >
-                {updateTitle.isPending ? "保存中..." : "保存"}
+                {updateTitle.isPending ? '保存中...' : '保存'}
               </Button>
             </DialogFooter>
           </form>

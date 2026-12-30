@@ -1,7 +1,3 @@
 export default function HabitForm() {
-    return (
-        <div>
-            HabitForm
-        </div>
-    );
+  return <div>HabitForm</div>;
 }

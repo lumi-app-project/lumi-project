@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   BookOpen,
   ChevronLeft,
@@ -15,15 +15,15 @@ import {
   Target,
   Trophy,
   UtensilsCrossed,
-} from "lucide-react";
-import { useHabitsQuery } from "@/app/features/habit/habit.state";
-import { HABIT_TYPE_LABELS, type Habit, type HabitTypeKey } from "@/app/features/habit/habit.type";
-import { useHabitLogsQuery } from "@/app/features/habitLog/habitLog.state";
-import { getJstDateStr } from "@/app/utils/getJstDateStr";
-import { buildMonthlyHeatmap } from "./_lib/monthlyHeatmap";
-import { StatsHeader } from "./_components/StatsHeader";
-import { HabitTab } from "./_components/HabitTab";
-import { CalendarHeatmap } from "./_components/CalendarHeatmap";
+} from 'lucide-react';
+import { useHabitsQuery } from '@/app/features/habit/habit.state';
+import { HABIT_TYPE_LABELS, type Habit, type HabitTypeKey } from '@/app/features/habit/habit.type';
+import { useHabitLogsQuery } from '@/app/features/habitLog/habitLog.state';
+import { getJstDateStr } from '@/app/utils/getJstDateStr';
+import { buildMonthlyHeatmap } from './_lib/monthlyHeatmap';
+import { StatsHeader } from './_components/StatsHeader';
+import { HabitTab } from './_components/HabitTab';
+import { CalendarHeatmap } from './_components/CalendarHeatmap';
 
 const HABIT_TYPE_ICONS: Record<HabitTypeKey, typeof Dumbbell> = {
   exercise: Dumbbell,
@@ -34,18 +34,18 @@ const HABIT_TYPE_ICONS: Record<HabitTypeKey, typeof Dumbbell> = {
 };
 
 const HABIT_TYPE_COLOR_VARS: Record<HabitTypeKey, string> = {
-  exercise: "var(--lumi-chart-exercise)",
-  study: "var(--lumi-chart-study)",
-  meal: "var(--lumi-chart-food)",
-  sleeping: "var(--lumi-chart-sleep)",
-  others: "var(--lumi-chart-other)",
+  exercise: 'var(--lumi-chart-exercise)',
+  study: 'var(--lumi-chart-study)',
+  meal: 'var(--lumi-chart-food)',
+  sleeping: 'var(--lumi-chart-sleep)',
+  others: 'var(--lumi-chart-other)',
 };
 
-const WEEKDAY_LABELS = ["日", "月", "火", "水", "木", "金", "土"];
+const WEEKDAY_LABELS = ['日', '月', '火', '水', '木', '金', '土'];
 
 function getHabitTypeKey(type: string | undefined): HabitTypeKey {
   if (type && type in HABIT_TYPE_LABELS) return type as HabitTypeKey;
-  return "others";
+  return 'others';
 }
 
 function buildLumiComment(habit: Habit, currentStreak: number): string {
@@ -132,7 +132,7 @@ export default function StatsPage() {
         {/* <HabitTab habits={habits}/> */}
         <div
           className="mb-4 flex gap-1.5 overflow-x-auto pb-1"
-          style={{ scrollbarWidth: "none" }}
+          style={{ scrollbarWidth: 'none' }}
           role="tablist"
           aria-label="習慣を切り替え"
         >
@@ -156,8 +156,8 @@ export default function StatsPage() {
                         color,
                       }
                     : {
-                        borderColor: "var(--lumi-border)",
-                        color: "var(--lumi-muted)",
+                        borderColor: 'var(--lumi-border)',
+                        color: 'var(--lumi-muted)',
                       }
                 }
               >

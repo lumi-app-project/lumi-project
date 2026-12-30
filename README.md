@@ -1,3 +1,17 @@
+# Lumi
+
+感情を持つペットコンパニオン付きの習慣トラッキングアプリです。
+
+## ゲストとして体験する（登録不要）
+
+デプロイ URL: `https://<デプロイ先のURL>`
+
+トップページまたはログイン画面の「ゲストとして体験する」を押すと、メール登録なしですべての機能を試せます。
+
+- サンプルの習慣 4 件と、過去 14 日分の記録が入った状態で始まります
+- 習慣のチェック・ペットの感情変化・統計・Lumi への相談（ゲストは 10 回まで）を体験できます
+- ゲストのデータは 7 日後に自動で削除されます
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

@@ -1,7 +1,7 @@
-import { profileRepository } from "@/app/features/profile/profile.repository";
-import { profileService } from "@/app/features/profile/profile.service";
-import { Profile } from "@/app/features/profile/profile.type";
-import { NextRequest, NextResponse } from "next/server";
+import { profileRepository } from '@/app/features/profile/profile.repository';
+import { profileService } from '@/app/features/profile/profile.service';
+import { Profile } from '@/app/features/profile/profile.type';
+import { NextRequest, NextResponse } from 'next/server';
 
 // const fakeData: Profile = {
 //   id: "001",
@@ -19,7 +19,7 @@ export async function GET() {
     const data = await profileService.get();
     return NextResponse.json(data);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
+    const message = error instanceof Error ? error.message : 'Unknown error';
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
@@ -30,11 +30,11 @@ export async function PUT(req: NextRequest) {
   try {
     const data = await profileService.update(body);
     return NextResponse.json({
-      message: "success to update user profile data",
+      message: 'success to update user profile data',
       data,
     });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unknown error";
+    const message = error instanceof Error ? error.message : 'Unknown error';
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

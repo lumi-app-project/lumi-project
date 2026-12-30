@@ -6,29 +6,29 @@
     delete() -> habitデータの削除
 */
 
-import { getHeaviness } from "@/app/utils/getHeaviness";
-import { habitRepository } from "./habit.repository";
-import type { Habit, NewHabitInput, UpdateHabitInput } from "./habit.type";
-import { profileRepository } from "../profile/profile.repository";
-import { getTrust } from "@/app/utils/getTrust";
-import { getExhaustion } from "@/app/utils/getExhaustion";
-import { petRepository } from "../pet/pet.repository";
-import { UpdatePetType } from "../pet/pet.type";
-import { getJstDateStr } from "@/app/utils/getJstDateStr";
-import { habitLogRepository } from "../habitLog/habitLog.repository";
-import { toLoggedOnSet, calcCurrentStreak } from "../habitLog/habitLog.logic";
+import { getHeaviness } from '@/app/utils/getHeaviness';
+import { habitRepository } from './habit.repository';
+import type { Habit, NewHabitInput, UpdateHabitInput } from './habit.type';
+import { profileRepository } from '../profile/profile.repository';
+import { getTrust } from '@/app/utils/getTrust';
+import { getExhaustion } from '@/app/utils/getExhaustion';
+import { petRepository } from '../pet/pet.repository';
+import { UpdatePetType } from '../pet/pet.type';
+import { getJstDateStr } from '@/app/utils/getJstDateStr';
+import { habitLogRepository } from '../habitLog/habitLog.repository';
+import { toLoggedOnSet, calcCurrentStreak } from '../habitLog/habitLog.logic';
 
 //今後バリデーションを追加する
 export const habitService = {
   getAll: async () => await habitRepository.getAll(),
   getById: async (id: string) => await habitRepository.getById(id),
   create: async (input: NewHabitInput) => {
-    try {          
-    const user = await profileRepository.get();
-    const heaviness: number = getHeaviness(input, user);
-    const heavinessIncludedInput = { ...input, heaviness: heaviness};
-    return await habitRepository.create(heavinessIncludedInput)
-    } catch(error) {
+    try {
+      const user = await profileRepository.get();
+      const heaviness: number = getHeaviness(input, user);
+      const heavinessIncludedInput = { ...input, heaviness: heaviness };
+      return await habitRepository.create(heavinessIncludedInput);
+    } catch (error) {
       throw new Error(`habit.service create: ${error}`);
     }
   },
@@ -70,9 +70,9 @@ export const habitService = {
         updated_at: now.toISOString(),
       };
 
-      return await habitRepository.update(id ,checkedHabit)
+      return await habitRepository.update(id, checkedHabit);
     } catch (error) {
-      throw new Error(`habit.service complete: ${error}`)
+      throw new Error(`habit.service complete: ${error}`);
     }
   },
 };

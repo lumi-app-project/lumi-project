@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { Button } from "@/components/ui/button";
-import { Sparkle } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useCreateSessionMutation } from "@/app/features/consultation/consultation.state";
+import { Button } from '@/components/ui/button';
+import { Sparkle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useCreateSessionMutation } from '@/app/features/consultation/consultation.state';
 
 // 押した時点で空の相談を作成し、相談室へ移動する
 export function LumiConsultation() {

@@ -1,5 +1,5 @@
-import { ChatRoom } from "@/app/features/consultation/consultation.type";
-import { MessageContainer } from "./MessagesContainer";
+import { ChatRoom } from '@/app/features/consultation/consultation.type';
+import { MessageContainer } from './MessagesContainer';
 
 interface Props {
   sessionId: string;
@@ -8,7 +8,7 @@ interface Props {
 
 export function Main({ sessionId, initialData }: Props) {
   return (
-    <main className="flex flex-col items-center flex-1 overflow-y-auto w-full">
+    <main className="flex w-full flex-1 flex-col items-center overflow-y-auto">
       <MessageContainer sessionId={sessionId} initialData={initialData} />
     </main>
   );

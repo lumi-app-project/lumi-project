@@ -2,18 +2,18 @@ import { cva } from 'class-variance-authority';
 import type { DailyHeatmapCell } from '../_lib/monthlyHeatmap';
 
 const dayCell = cva(
-  "flex aspect-square w-full items-center justify-center rounded-[3px] border text-xs",
+  'flex aspect-square w-full items-center justify-center rounded-[3px] border text-xs',
   {
     variants: {
       checked: {
-        true: "border-solid border-lumi-primary bg-lumi-primary text-lumi-base",
-        false: "border-dashed border-lumi-border bg-transparent",
+        true: 'border-solid border-lumi-primary bg-lumi-primary text-lumi-base',
+        false: 'border-dashed border-lumi-border bg-transparent',
       },
     },
     defaultVariants: {
       checked: false,
     },
-  }
+  },
 );
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thur', 'Fri', 'Sat'];

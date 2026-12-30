@@ -12,14 +12,14 @@
 */
 
 export type Pet = {
-    id: string;
-    user_id: string;
-    intimate_level: number;
-    trust: number;
-    exhaustion: number;
-    expression: 'joy' | 'normal' | 'sad';
-    updated_at?: string;
-    created_at?: string;
-}
+  id: string;
+  user_id: string;
+  intimate_level: number;
+  trust: number;
+  exhaustion: number;
+  expression: 'joy' | 'normal' | 'sad';
+  updated_at?: string;
+  created_at?: string;
+};
 
-export type UpdatePetType = Partial<Omit<Pet, "id" | "user_id" | "created_at" >>;
+export type UpdatePetType = Partial<Omit<Pet, 'id' | 'user_id' | 'created_at'>>;
